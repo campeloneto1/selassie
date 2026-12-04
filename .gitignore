@@ -1,0 +1,11 @@
+# Sistema operacional e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# Segredos (cada subprojeto também tem o seu .gitignore)
+.env
+.env.*
+!.env.example
