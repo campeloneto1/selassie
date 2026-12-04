@@ -127,6 +127,9 @@
 | Pedido fechado (evento) | `OrderClosed` |
 | Processar foto do produto (job) | `ProcessProductPhoto` |
 | Isolamento por conta | trait `BelongsToTenant`, scope `TenantScope` |
+| Conta atual | `TenantContext` (serviço) |
+| Middleware que define a conta atual | `SetCurrentTenant` (alias `tenant`) |
+| Conta não definida (exceção) | `TenantNotResolvedException` |
 | Auditoria | trait `Auditable` |
 
 ## Rotas e pastas

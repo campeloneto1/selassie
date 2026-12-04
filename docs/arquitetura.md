@@ -13,6 +13,11 @@
 - **SaaS multi-tenant com banco único:** um único banco MySQL compartilhado por todas as contas (tenants). As tabelas com dados de uma conta têm a coluna `tenant_id`.
 - **Isolamento automático:** o Laravel aplica um escopo global (global scope) que filtra toda consulta pelo `tenant_id` da conta autenticada e preenche o `tenant_id` automaticamente ao criar registros. Nenhuma consulta a dados de uma conta pode depender de filtro manual.
 - **A conta (tenant) é o representante ou escritório de representação.**
+- **Conta atual (`TenantContext`):** serviço com escopo por requisição/job que guarda a conta atual. Em requisições, é definido pelo middleware `SetCurrentTenant` (alias `tenant`, após a autenticação) a partir do usuário logado. Em jobs, comandos e seeders, a conta é definida explicitamente com `app(TenantContext::class)->run($tenant, fn () => ...)`.
+- **Falha quando a conta não está definida (fail-closed):** consultar ou gravar dados de conta sem conta atual lança `TenantNotResolvedException`. Nunca se retorna dado vazio nem dado de todas as contas.
+- **Proteções de gravação:** o trait `BelongsToTenant` preenche o `tenant_id` na criação, recusa criar registro para outra conta e recusa mudar o `tenant_id` de um registro existente.
+- **Remover o filtro de conta** só é permitido de forma explícita (`withoutGlobalScope(TenantScope::class)`), em casos justificados e revisados.
+- **Exceção — `User`:** usuários pertencem a uma conta (`users.tenant_id`), mas **não** usam o filtro automático, porque o login busca o usuário pelo e-mail (único em todo o sistema) antes de a conta ser conhecida. Listagens de usuários partem sempre da conta (`$tenant->users()`), com testes que garantem o isolamento.
 
 ### Domínio
 - **Representadas são modeladas como lista desde o início**, mesmo que o primeiro cliente tenha apenas uma.

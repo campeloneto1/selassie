@@ -7,6 +7,8 @@ parameters:
         - config/
         - database/
         - routes/
+        # Test fixtures exercise traits not yet used by domain models.
+        - tests/Fixtures/
 
     # Start at level 6 and raise it as the codebase matures.
     level: 6
