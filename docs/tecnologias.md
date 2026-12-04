@@ -6,6 +6,24 @@
 
 Usar a **última versão estável** de cada tecnologia no início do desenvolvimento e, quando existir, a versão **LTS** (suporte estendido). Os números exatos são confirmados e registrados aqui no dia em que o desenvolvimento começar.
 
+## Versões adotadas
+
+Registradas no início do desenvolvimento (dezembro de 2026):
+
+| Tecnologia | Versão |
+|---|---|
+| PHP (runtime do Sail) | 8.5 |
+| Laravel | 13.x (13.45 na criação) |
+| MySQL | 8.4 LTS |
+| Redis | 8.x |
+| Node.js | 24 LTS |
+| pnpm | 12.x |
+| Next.js | 16.x (16.5 na criação) |
+| React | 19.x |
+| Tailwind CSS | 4.x |
+| shadcn/ui | CLI 4.x, estilo `base-nova` |
+| TypeScript | 5.x (modo estrito) |
+
 ## Visão geral
 
 | Camada | Tecnologia |
@@ -71,5 +89,4 @@ Usar a **última versão estável** de cada tecnologia no início do desenvolvim
 
 ## A definir
 
-- Números exatos de versão (no início do desenvolvimento).
 - Provedores das APIs de CEP e CNPJ.
